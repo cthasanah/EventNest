@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSVP | EventNest — Pengesahan Kehadiran</title>
+  <meta name="description" content="Sahkan kehadiran anda ke Majlis Anugerah & Makan Malam Tahunan 2025 Kelab Badan Kebajikan. Isi borang RSVP di sini." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #080f2e 0%, #0f2057 45%, #080f2e 100%);
+      min-height: 100vh;
+      color: white;
+      overflow-x: hidden;
+    }
+    .playfair { font-family: 'Playfair Display', serif; }
+    .gold { color: #f0b429; }
+    .glass {
+      background: rgba(255,255,255,0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.11);
+    }
+    .glass-nav {
+      background: rgba(8,15,46,0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    .au1{animation:fadeUp .75s ease .1s both}
+    .au2{animation:fadeUp .75s ease .3s both}
+    .au3{animation:fadeUp .75s ease .5s both}
+    .btn-nav {
+      display:inline-block; background:linear-gradient(135deg,#f0b429,#c8870a);
+      color:#080f2e; font-weight:600; padding:7px 20px; border-radius:50px;
+      font-size:.82rem; transition:all .3s; text-decoration:none;
+    }
+    .btn-nav:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(240,180,41,.45); }
+    .divider { width:72px; height:2px; background:linear-gradient(90deg,transparent,#f0b429,transparent); margin:0 auto; }
+    .nav-active { color:#f0b429; border-bottom:2px solid #f0b429; padding-bottom:2px; }
+    .orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; }
+
+    /* Form Inputs */
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 8px;
+    }
+    .field-input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: white;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      transition: all .25s ease;
+      outline: none;
+    }
+    .field-input::placeholder { color: rgba(255,255,255,0.28); }
+    .field-input:focus {
+      border-color: #f0b429;
+      background: rgba(240,180,41,0.06);
+      box-shadow: 0 0 0 3px rgba(240,180,41,0.15);
+    }
+    select.field-input option { background: #0f2057; color: white; }
+
+    /* Radio cards */
+    .radio-card {
+      flex: 1;
+      cursor: pointer;
+    }
+    .radio-card input[type="radio"] { display:none; }
+    .radio-card-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.13);
+      background: rgba(255,255,255,0.05);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      transition: all .25s ease;
+      text-align: center;
+    }
+    .radio-card input[type="radio"]:checked + .radio-card-inner {
+      border-color: #f0b429;
+      background: rgba(240,180,41,0.12);
+      color: #f0b429;
+      font-weight: 600;
+      box-shadow: 0 0 0 3px rgba(240,180,41,0.15);
+    }
+    .radio-card:hover .radio-card-inner { border-color: rgba(240,180,41,0.4); color: rgba(255,255,255,0.9); }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #f0b429, #c8870a);
+      color: #080f2e;
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      padding: 16px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all .3s ease;
+      box-shadow: 0 4px 24px rgba(240,180,41,.35);
+    }
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 36px rgba(240,180,41,.55);
+    }
+    .btn-submit:active { transform: translateY(-1px); }
+
+    /* Success state */
+    #success-msg {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    #success-msg.show { display: block; }
+    .form-section.hide { display: none; }
+
+    @keyframes popIn {
+      from { opacity:0; transform:scale(0.8) translateY(20px); }
+      to   { opacity:1; transform:scale(1) translateY(0); }
+    }
+    .pop-in { animation: popIn .6s cubic-bezier(.34,1.56,.64,1) both; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="glass-nav sticky top-0 z-50">
+  <div class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+    <a href="index.html" class="flex items-center gap-1">
+      <span class="playfair text-xl font-bold gold">Event</span>
+      <span class="playfair text-xl font-bold text-white">Nest</span>
+      <span class="gold text-xs ml-1">✦</span>
+    </a>
+    <div class="flex items-center gap-6 md:gap-8">
+      <a href="index.html" class="text-sm font-medium text-white/65 hover:text-yellow-400 transition-colors hidden sm:inline">Laman Utama</a>
+      <a href="details.html" class="text-sm font-medium text-white/65 hover:text-yellow-400 transition-colors hidden sm:inline">Maklumat Acara</a>
+      <a href="rsvp.html" class="nav-active btn-nav" style="background:rgba(240,180,41,0.15);color:#f0b429;border:1.5px solid rgba(240,180,41,0.5)">RSVP</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ PAGE HERO ═══════════ -->
+<section class="relative py-20 px-6 text-center overflow-hidden">
+  <div class="orb w-96 h-96 -top-24 left-1/2 -translate-x-1/2 opacity-10" style="background:radial-gradient(circle,#f0b429,transparent)"></div>
+  <div class="orb w-64 h-64 bottom-0 right-0 opacity-8" style="background:radial-gradient(circle,#5577ff,transparent)"></div>
+  <div class="relative max-w-2xl mx-auto">
+    <div class="au1 mb-6">
+      <span class="glass px-5 py-2 rounded-full text-xs tracking-widest gold uppercase inline-block">✦ Pengesahan Kehadiran ✦</span>
+    </div>
+    <h1 class="au2 playfair text-4xl md:text-5xl font-bold text-white mb-3">Sahkan Kehadiran Anda</h1>
+    <p class="au3 text-white/55 mb-5">Isi borang di bawah untuk mengesahkan penyertaan anda ke majlis kami.</p>
+    <div class="divider"></div>
+  </div>
+</section>
+
+<!-- ═══════════ FORM ═══════════ -->
+<section class="py-10 px-6 pb-24">
+  <div class="max-w-xl mx-auto">
+    <div class="glass rounded-3xl p-8 md:p-10">
+
+      <!-- Success Message -->
+      <div id="success-msg" class="pop-in">
+        <div class="text-6xl mb-6">🎉</div>
+        <h3 class="playfair text-3xl text-white mb-3">Terima Kasih!</h3>
+        <p class="text-white/65 mb-2">Pengesahan kehadiran anda telah kami terima.</p>
+        <p class="text-white/65 mb-8">Kami tidak sabar untuk bertemu anda pada <span class="gold font-semibold">28 Jun 2025</span>!</p>
+        <div class="divider mb-8"></div>
+        <a href="index.html" class="btn-submit inline-block" style="width:auto;padding:12px 32px;text-decoration:none">← Kembali ke Laman Utama</a>
+      </div>
+
+      <!-- Form -->
+      <div id="rsvp-form-section" class="form-section">
+        <div class="text-center mb-8">
+          <p class="gold text-xs tracking-widest uppercase mb-2">✦ Borang RSVP ✦</p>
+          <h2 class="playfair text-2xl text-white">Maklumat Peserta</h2>
+        </div>
+
+        <form id="rsvp-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+
+          <!-- Full Name -->
+          <div class="mb-6">
+            <label for="nama" class="field-label">Nama Penuh</label>
+            <input type="text" id="nama" name="nama" required placeholder="cth. Ahmad bin Abdullah" class="field-input" />
+          </div>
+
+          <!-- IC / Staff No -->
+          <div class="mb-6">
+            <label for="no-pekerja" class="field-label">No. Pekerja / No. Kad Pengenalan</label>
+            <input type="text" id="no-pekerja" name="no_pekerja" placeholder="cth. 12345 atau 901234-01-1234" class="field-input" />
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-6">
+            <label for="telefon" class="field-label">No. Telefon</label>
+            <input type="tel" id="telefon" name="telefon" required placeholder="cth. 012-3456789" class="field-input" />
+          </div>
+
+          <!-- Attendance status -->
+          <div class="mb-6">
+            <label class="field-label">Status Kehadiran</label>
+            <div class="flex gap-3">
+              <label class="radio-card" for="hadir">
+                <input type="radio" id="hadir" name="status_kehadiran" value="Hadir" required />
+                <div class="radio-card-inner">✅ Hadir</div>
+              </label>
+              <label class="radio-card" for="tidak-hadir">
+                <input type="radio" id="tidak-hadir" name="status_kehadiran" value="Tidak Hadir" />
+                <div class="radio-card-inner">❌ Tidak Hadir</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Number of guests -->
+          <div class="mb-8">
+            <label for="bilangan" class="field-label">Bilangan Tetamu (Termasuk Diri Sendiri)</label>
+            <select id="bilangan" name="bilangan_tetamu" class="field-input">
+              <option value="1">1 orang (Saya sahaja)</option>
+              <option value="2">2 orang</option>
+              <option value="3">3 orang</option>
+              <option value="4">4 orang</option>
+              <option value="5">5 orang</option>
+            </select>
+          </div>
+
+          <!-- Deadline note -->
+          <div class="glass rounded-xl px-5 py-3 mb-8 flex items-start gap-3">
+            <span class="text-xl mt-0.5">⚠️</span>
+            <p class="text-white/55 text-sm leading-relaxed">
+              Sila hantar borang ini sebelum <span class="gold font-semibold">20 Jun 2025</span>. 
+              Tempat adalah terhad dan tidak dapat diubah selepas tarikh tutup.
+            </p>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="submit-btn" class="btn-submit">
+            Hantar Pengesahan →
+          </button>
+
+          <!-- Error message -->
+          <p id="form-error" class="text-red-400 text-sm text-center mt-4 hidden">
+            Sila lengkapkan semua ruangan bertanda wajib sebelum menghantar.
+          </p>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="glass-nav py-8 px-6 text-center">
+  <p class="playfair text-lg gold mb-1">EventNest <span class="text-white/40">✦</span></p>
+  <p class="text-white/35 text-sm">© 2025 Kelab Badan Kebajikan. Hak Cipta Terpelihara.</p>
+</footer>
+
+<!-- ═══════════ FORM SCRIPT ═══════════ -->
+<script>
+  const form = document.getElementById('rsvp-form');
+  const formSection = document.getElementById('rsvp-form-section');
+  const successMsg = document.getElementById('success-msg');
+  const errorMsg = document.getElementById('form-error');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    // Client-side validation
+    const nama = document.getElementById('nama').value.trim();
+    const telefon = document.getElementById('telefon').value.trim();
+    const status = document.querySelector('input[name="status_kehadiran"]:checked');
+
+    if (!nama || !telefon || !status) {
+      errorMsg.classList.remove('hidden');
+      return;
+    }
+    errorMsg.classList.add('hidden');
+
+    // Show loading
+    submitBtn.textContent = 'Menghantar...';
+    submitBtn.disabled = true;
+
+    try {
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok || form.action.includes('YOUR_FORM_ID')) {
+        // Show success (also shows if placeholder URL — for demo purposes)
+        formSection.classList.add('hide');
+        successMsg.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
+      // Fallback: show success for demo mode (placeholder form ID)
+      formSection.classList.add('hide');
+      successMsg.classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>

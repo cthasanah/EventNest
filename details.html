@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maklumat Acara | EventNest — Majlis Anugerah & Makan Malam Tahunan 2025</title>
+  <meta name="description" content="Maklumat lengkap Majlis Anugerah & Makan Malam Tahunan 2025 — tarikh, masa, lokasi dan atur cara program." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #080f2e 0%, #0f2057 45%, #080f2e 100%);
+      min-height: 100vh;
+      color: white;
+      overflow-x: hidden;
+    }
+    .playfair { font-family: 'Playfair Display', serif; }
+    .gold { color: #f0b429; }
+    .glass {
+      background: rgba(255,255,255,0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.11);
+    }
+    .glass-nav {
+      background: rgba(8,15,46,0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    .au1{animation:fadeUp .75s ease .1s both}
+    .au2{animation:fadeUp .75s ease .3s both}
+    .au3{animation:fadeUp .75s ease .5s both}
+    .btn-primary {
+      display:inline-block; background:linear-gradient(135deg,#f0b429,#c8870a);
+      color:#080f2e; font-weight:700; padding:14px 36px; border-radius:50px;
+      font-size:.9rem; transition:all .3s ease; box-shadow:0 4px 24px rgba(240,180,41,.35);
+      text-decoration:none;
+    }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 10px 36px rgba(240,180,41,.55); }
+    .btn-nav {
+      display:inline-block; background:linear-gradient(135deg,#f0b429,#c8870a);
+      color:#080f2e; font-weight:600; padding:7px 20px; border-radius:50px;
+      font-size:.82rem; transition:all .3s; text-decoration:none;
+    }
+    .btn-nav:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(240,180,41,.45); }
+    .divider { width:72px; height:2px; background:linear-gradient(90deg,transparent,#f0b429,transparent); margin:0 auto; }
+    .info-card { transition:all .3s ease; }
+    .info-card:hover { transform:translateY(-5px); background:rgba(255,255,255,.1); border-color:rgba(240,180,41,.5); }
+    .nav-active { color:#f0b429; border-bottom:2px solid #f0b429; padding-bottom:2px; }
+    .orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; }
+
+    /* Timeline */
+    .tl-line::before {
+      content:''; position:absolute; left:7px; top:20px;
+      bottom:-28px; width:2px;
+      background:linear-gradient(180deg,#f0b429 0%,rgba(240,180,41,.05) 100%);
+    }
+    .tl-line:last-child::before { display:none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="glass-nav sticky top-0 z-50">
+  <div class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+    <a href="index.html" class="flex items-center gap-1">
+      <span class="playfair text-xl font-bold gold">Event</span>
+      <span class="playfair text-xl font-bold text-white">Nest</span>
+      <span class="gold text-xs ml-1">✦</span>
+    </a>
+    <div class="flex items-center gap-6 md:gap-8">
+      <a href="index.html" class="text-sm font-medium text-white/65 hover:text-yellow-400 transition-colors hidden sm:inline">Laman Utama</a>
+      <a href="details.html" class="nav-active text-sm font-medium hidden sm:inline">Maklumat Acara</a>
+      <a href="rsvp.html" class="btn-nav">RSVP</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ PAGE HERO ═══════════ -->
+<section class="relative py-24 px-6 text-center overflow-hidden">
+  <div class="orb w-96 h-96 -top-20 left-1/2 -translate-x-1/2 opacity-10" style="background:radial-gradient(circle,#f0b429,transparent)"></div>
+  <div class="relative max-w-3xl mx-auto">
+    <div class="au1 mb-6">
+      <span class="glass px-5 py-2 rounded-full text-xs tracking-widest gold uppercase inline-block">✦ Maklumat Acara ✦</span>
+    </div>
+    <h1 class="au2 playfair text-4xl md:text-5xl font-bold text-white mb-4">Semua Yang Anda Perlu Tahu</h1>
+    <div class="au3 divider"></div>
+  </div>
+</section>
+
+<!-- ═══════════ LOGISTICS CARDS ═══════════ -->
+<section class="py-10 px-6">
+  <div class="max-w-5xl mx-auto">
+    <p class="text-center gold text-xs tracking-widest uppercase mb-10">✦ Maklumat Logistik ✦</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <div class="glass info-card rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-4">📅</div>
+        <p class="text-white/45 text-xs tracking-widest uppercase mb-2">Tarikh</p>
+        <p class="playfair text-white text-lg font-semibold">Sabtu</p>
+        <p class="gold font-bold">28 Jun 2025</p>
+      </div>
+
+      <div class="glass info-card rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-4">⏰</div>
+        <p class="text-white/45 text-xs tracking-widest uppercase mb-2">Masa</p>
+        <p class="playfair text-white text-lg font-semibold">7:00 PM</p>
+        <p class="text-white/55 text-sm">Hingga 10:30 PM</p>
+      </div>
+
+      <div class="glass info-card rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-4">📍</div>
+        <p class="text-white/45 text-xs tracking-widest uppercase mb-2">Lokasi</p>
+        <p class="playfair text-white text-lg font-semibold">Dewan Seri Budiman</p>
+        <p class="text-white/55 text-sm">Tingkat 3, Bangunan Induk</p>
+        <a href="https://maps.google.com" target="_blank" class="gold text-xs mt-2 inline-block hover:underline">Lihat di Peta →</a>
+      </div>
+
+      <div class="glass info-card rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-4">👔</div>
+        <p class="text-white/45 text-xs tracking-widest uppercase mb-2">Kod Pakaian</p>
+        <p class="playfair text-white text-lg font-semibold">Formal</p>
+        <p class="text-white/55 text-sm">Baju Kurung / Lounge Suit</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROGRAMME TIMELINE ═══════════ -->
+<section class="py-16 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="gold text-xs tracking-widest uppercase mb-3">✦ Atur Cara ✦</p>
+      <h2 class="playfair text-3xl text-white">Tentatif Program</h2>
+      <p class="text-white/45 text-sm mt-2">Sabtu, 28 Jun 2025</p>
+    </div>
+
+    <div class="glass rounded-3xl p-8 md:p-10">
+      <div class="space-y-0">
+
+        <!-- Item -->
+        <div class="relative pl-10 pb-8 tl-line" id="prog-1">
+          <div class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 flex items-center justify-center" style="border-color:#f0b429;background:#080f2e">
+            <div class="w-2 h-2 rounded-full" style="background:#f0b429"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-6">
+            <span class="gold font-mono text-sm font-semibold shrink-0 w-20 pt-0.5">7:00 PM</span>
+            <div>
+              <p class="text-white font-semibold">Ketibaan &amp; Pendaftaran Tetamu</p>
+              <p class="text-white/50 text-sm mt-1">Penyambutan tetamu jemputan di lobi Dewan Seri Budiman</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative pl-10 pb-8 tl-line" id="prog-2">
+          <div class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 flex items-center justify-center" style="border-color:#f0b429;background:#080f2e">
+            <div class="w-2 h-2 rounded-full" style="background:#f0b429"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-6">
+            <span class="gold font-mono text-sm font-semibold shrink-0 w-20 pt-0.5">7:30 PM</span>
+            <div>
+              <p class="text-white font-semibold">Ketibaan Tetamu Kehormat &amp; Pembukaan Rasmi</p>
+              <p class="text-white/50 text-sm mt-1">Bacaan doa pembuka &amp; ucapan aluan pengerusi kelab</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative pl-10 pb-8 tl-line" id="prog-3">
+          <div class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 flex items-center justify-center" style="border-color:#f0b429;background:#080f2e">
+            <div class="w-2 h-2 rounded-full" style="background:#f0b429"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-6">
+            <span class="gold font-mono text-sm font-semibold shrink-0 w-20 pt-0.5">8:00 PM</span>
+            <div>
+              <p class="text-white font-semibold">Jamuan Makan Malam</p>
+              <p class="text-white/50 text-sm mt-1">Hidangan penuh dihidangkan untuk semua tetamu</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative pl-10 pb-8 tl-line" id="prog-4">
+          <div class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 flex items-center justify-center" style="border-color:#f0b429;background:#080f2e">
+            <div class="w-2 h-2 rounded-full" style="background:#f0b429"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-6">
+            <span class="gold font-mono text-sm font-semibold shrink-0 w-20 pt-0.5">8:45 PM</span>
+            <div>
+              <p class="text-white font-semibold">Majlis Penyampaian Anugerah</p>
+              <p class="text-white/50 text-sm mt-1">Pengiktirafan dan penghargaan kepada ahli berprestasi</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative pl-10 pb-8 tl-line" id="prog-5">
+          <div class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 flex items-center justify-center" style="border-color:#f0b429;background:#080f2e">
+            <div class="w-2 h-2 rounded-full" style="background:#f0b429"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-6">
+            <span class="gold font-mono text-sm font-semibold shrink-0 w-20 pt-0.5">9:30 PM</span>
+            <div>
+              <p class="text-white font-semibold">Hiburan &amp; Persembahan Istimewa</p>
+              <p class="text-white/50 text-sm mt-1">Persembahan budaya &amp; hiburan pilihan malam ini</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative pl-10" id="prog-6">
+          <div class="absolute left-0 top-1 w-4 h-4 rounded-full border-2 flex items-center justify-center" style="border-color:#f0b429;background:#080f2e">
+            <div class="w-2 h-2 rounded-full" style="background:#f0b429"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-6">
+            <span class="gold font-mono text-sm font-semibold shrink-0 w-20 pt-0.5">10:30 PM</span>
+            <div>
+              <p class="text-white font-semibold">Majlis Bersurai</p>
+              <p class="text-white/50 text-sm mt-1">Sesi gambar bersama &amp; penutup majlis</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LOCATION ═══════════ -->
+<section class="py-10 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="glass rounded-3xl p-8 md:p-10">
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="text-center md:text-left flex-1">
+          <p class="gold text-xs tracking-widest uppercase mb-3">✦ Lokasi Acara ✦</p>
+          <h3 class="playfair text-2xl text-white font-bold mb-2">Dewan Seri Budiman</h3>
+          <p class="text-white/55 mb-1">Tingkat 3, Bangunan Induk</p>
+          <p class="text-white/55 mb-6">Kuala Lumpur, Malaysia</p>
+          <a href="https://maps.google.com" target="_blank" id="map-link" class="btn-primary" style="padding:10px 28px;font-size:.85rem">
+            🗺️ Buka dalam Google Maps
+          </a>
+        </div>
+        <div class="flex-1 w-full">
+          <div class="glass rounded-2xl flex items-center justify-center" style="height:180px">
+            <div class="text-center">
+              <div class="text-5xl mb-3">🗺️</div>
+              <p class="text-white/50 text-sm">Klik pautan untuk lihat peta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA BANNER ═══════════ -->
+<section class="py-20 px-6 text-center">
+  <div class="max-w-xl mx-auto glass rounded-3xl p-12">
+    <p class="gold text-3xl mb-4">🎉</p>
+    <h3 class="playfair text-3xl text-white mb-3">Sudah Bersedia?</h3>
+    <p class="text-white/55 mb-8">Sahkan kehadiran anda sebelum <span class="gold font-semibold">20 Jun 2025</span>.</p>
+    <a href="rsvp.html" class="btn-primary" id="details-rsvp-btn">Sahkan Kehadiran Sekarang →</a>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="glass-nav py-8 px-6 text-center">
+  <p class="playfair text-lg gold mb-1">EventNest <span class="text-white/40">✦</span></p>
+  <p class="text-white/35 text-sm">© 2025 Kelab Badan Kebajikan. Hak Cipta Terpelihara.</p>
+</footer>
+
+</body>
+</html>
